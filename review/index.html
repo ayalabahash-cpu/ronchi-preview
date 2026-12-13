@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>עוברים על האתר · רונצ'י</title>
+<link rel="icon" href="../brand/app-icon-192.png">
+<style>
+@font-face { font-family: "Ronchi Hand"; src: url("../fonts/RonchiHand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fb Tamar"; src: url("../fonts/FbTamar-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Fb Tamar"; src: url("../fonts/FbTamar-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --paprika: #B5502E; --paprika-deep: #94401F; --kurkum: #C89A3A; --kurkum-paper: #F3E6CD;
+  --ivory: #FAF1E4; --brown: #5F3221; --card: #FFFCF6; --line: #E6D6BF; --ok: #4F6B2E;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--ivory) url("../img/paper.jpg") center / 900px; color: var(--brown);
+  font: 300 20px/1.6 "Fb Tamar", "Segoe UI", Arial, sans-serif;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 160px; }
+h1, h2, .hand { font-family: "Ronchi Hand", "Fb Tamar", sans-serif; font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(44px, 7vw, 68px); margin: 0 0 8px; }
+h2 { font-size: clamp(36px, 5.5vw, 50px); margin: 0; }
+h3 { font-weight: 500; font-size: 23px; margin: 0; line-height: 1.3; }
+b, strong { font-weight: 500; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding: 0 22px 0 0; }
+li { margin-bottom: 4px; }
+.top { padding: 36px 0 12px; text-align: center; }
+.top img { width: 230px; max-width: 70%; }
+.intro { background: var(--card); border-radius: 22px; padding: 26px 28px; box-shadow: 0 2px 0 var(--line); margin-top: 18px; }
+.intro ol { padding: 0 24px 0 0; margin: 0 0 16px; }
+.intro li { margin-bottom: 8px; }
+.calm { background: var(--kurkum-paper); border-radius: 14px; padding: 14px 18px; margin: 16px 0 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+  font: 500 21px/1 "Fb Tamar", sans-serif; border-radius: 999px; padding: 16px 28px; border: 2px solid transparent;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, textarea:focus-visible, .see:focus-visible { outline: 3px solid var(--kurkum); outline-offset: 3px; }
+.btn-main { background: var(--paprika); color: var(--ivory); }
+.btn-main:hover { background: var(--paprika-deep); }
+.btn-line { background: transparent; color: var(--brown); border-color: var(--brown); }
+.center { text-align: center; }
+.screens { display: flex; gap: 10px; justify-content: center; margin: 18px auto 6px; max-width: 340px; direction: ltr; }
+.screens div { flex: 1; height: 110px; border: 2px solid var(--brown); border-radius: 8px; display: grid; place-items: center; font-size: 16px; padding: 6px; text-align: center; direction: rtl; }
+.screens .s1 { background: var(--paprika); color: var(--ivory); border-color: var(--paprika); }
+.screens .s2 { background: var(--card); }
+.small { font-size: 17px; }
+.muted { opacity: .8; }
+.part { margin-top: 64px; }
+.part-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+.part-num { font-family: "Ronchi Hand", sans-serif; color: var(--kurkum); font-size: 54px; line-height: 1; }
+.part-lead { margin: 0 0 22px; }
+.card { background: var(--card); border-radius: 22px; padding: 24px 26px; margin-bottom: 20px; box-shadow: 0 2px 0 var(--line); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+.role { color: var(--paprika-deep); font-size: 17px; font-weight: 500; margin: 4px 0 0; }
+.see {
+  flex: none; cursor: pointer; background: transparent; border: 2px solid var(--brown); color: var(--brown); border-radius: 999px;
+  font: 500 17px/1 "Fb Tamar", sans-serif; padding: 10px 16px; white-space: nowrap;
+}
+.see:hover { background: var(--brown); color: var(--ivory); }
+.quote { border-right: 4px solid var(--kurkum); padding: 2px 16px 2px 0; margin: 10px 0 14px; }
+.quote p { margin-bottom: 8px; }
+.thumbs { display: flex; gap: 10px; margin: 6px 0 14px; flex-wrap: wrap; }
+.thumbs figure { margin: 0; width: 110px; font-size: 15px; text-align: center; }
+.thumbs img { width: 110px; height: 90px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px; }
+.ask { background: var(--kurkum-paper); border-radius: 12px; padding: 10px 14px; margin: 4px 0 14px; }
+.menu-list { columns: 2; column-gap: 28px; padding: 0; list-style: none; font-size: 18px; margin-bottom: 14px; }
+.menu-list li { break-inside: avoid; border-bottom: 1px dashed var(--line); padding: 3px 0; display: flex; justify-content: space-between; gap: 10px; }
+.est { color: var(--paprika-deep); font-weight: 500; }
+label.fl { display: block; font-weight: 500; font-size: 18px; margin: 8px 0 6px; }
+textarea {
+  width: 100%; min-height: 96px; resize: vertical; border: 2px solid var(--line); border-radius: 14px; background: #fff;
+  font: 300 20px/1.5 "Fb Tamar", sans-serif; color: var(--brown); padding: 12px 14px;
+}
+textarea:focus { border-color: var(--kurkum); outline: none; }
+.has-text textarea { border-color: var(--kurkum); }
+.q-group { margin: 30px 0 12px; font-size: 26px; }
+.bar {
+  position: fixed; inset: auto 0 0 0; background: rgba(95, 50, 33, .97); color: var(--ivory); padding: 14px 20px; z-index: 5;
+}
+.bar-in { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bar .status { font-size: 18px; }
+.bar .btn-main { background: var(--kurkum); color: var(--brown); }
+.bar .btn-main:hover { background: #d8ab4c; }
+.bar .btn-line { color: var(--ivory); border-color: var(--ivory); padding: 12px 18px; font-size: 18px; }
+.msg { margin-top: 10px; width: 100%; border-radius: 12px; padding: 12px 16px; font-size: 19px; display: none; }
+.msg.show { display: block; }
+.msg.good { background: #E6EDD9; color: #2F4419; }
+.msg.bad { background: #F6DCD2; color: #6E2A12; }
+.end { text-align: center; margin-top: 40px; }
+@media (max-width: 640px) {
+  .card-head { flex-direction: column; }
+  .menu-list { columns: 1; }
+  body { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="../brand/logo-horizontal.png" alt="רונצ'י">
+</header>
+
+<section class="intro" aria-labelledby="intro-title">
+  <h1 id="intro-title">עוברים יחד על האתר</h1>
+  <p>רונית, זה הדף שלך. כאן רואים מה יש בכל חלק של האתר, ואפשר לכתוב ליד כל חלק מה לשנות.</p>
+  <div id="setup">
+    <p><b>מתחילים בשתי לחיצות:</b></p>
+    <div class="screens" aria-hidden="true"><div class="s1" style="flex:1.8">האתר</div><div class="s2">הדף הזה</div></div>
+    <p class="center" style="margin:16px 0 10px"><button class="btn btn-main" type="button" id="open-site">1. פתחי את האתר</button></p>
+    <p class="center" style="margin:0 0 16px"><button class="btn btn-line" type="button" id="open-side">2. פתחי את הדף הזה בצד ימין</button></p>
+    <p class="small muted center">האתר נפתח בצד שמאל של המסך, והדף הזה ברצועה בצד ימין.</p>
+  </div>
+  <p id="moved" class="calm" hidden><b>מעולה.</b> ממשיכים בחלון שבצד ימין. את החלון הזה אפשר להשאיר מאחור.</p>
+  <ol>
+    <li>עוברים על הכרטיסים לפי הסדר. בכל כרטיס, הכפתור <b>"לראות באתר"</b> מגלגל את האתר בדיוק לחלק הזה.</li>
+    <li>כותבים בתיבות מה לשנות, מה לא מדויק, ומה חסר. כל מה שכותבים נשמר לבד, ואפשר להפסיק ולחזור מחר.</li>
+    <li>בסוף לוחצים <b>"שליחה לאילה"</b> בפס שבתחתית.</li>
+  </ol>
+  <p class="calm small"><b>אפשר לנסות הכל בלי חשש.</b> האתר עוד לא מחובר לשום דבר. אם תמלאי הזמנה או טופס, הם לא יישלחו לאף אחד.</p>
+  <p class="small muted" style="margin:14px 0 0">מה כדאי לבדוק: האם הטקסט נשמע כמוך? יש משהו לא נכון? תמונה שלא מתאימה? משהו חסר?</p>
+</section>
+
+<main id="parts"></main>
+
+<p class="end small muted">זהו. תודה, רונית 🧡 עכשיו לוחצים "שליחה לאילה" בפס שלמטה.</p>
+</div>
+
+<div class="bar" role="region" aria-label="שליחה">
+  <div class="bar-in">
+    <span class="status" id="status" aria-live="polite">עוד לא כתבת כלום</span>
+    <span>
+      <button class="btn btn-line" type="button" id="copy">העתקה</button>
+      <button class="btn btn-main" type="button" id="send">שליחה לאילה</button>
+    </span>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- settings ---------- */
+var SENDER_URL = "__SENDER_URL__";
+var TOKEN = "Y5vvdcSNsPnJ_wcoD65DQOvX";
+var STORE = "ronchi-review-v1";
+var SITE = new URL("../", location.href).href; // the site lives one folder up
+
+/* ---------- content ---------- */
+// see: {route: hash route of the site, el: element id/selector to scroll to}
+var IMG = "../img/album/";
+var PARTS = [
+ { id: "home", title: "דף הבית", lead: "זה הדף הראשון שרואים. הוא נותן טעימה מכל מה שאת עושה, ומכל טעימה עוברים לדף המלא.", cards: [
+   { id: "hero", title: "מסך הפתיחה", role: "הדבר הראשון שרואים כשנכנסים לאתר", see: { route: "/", el: "#top" },
+     html: '<div class="quote"><p><b>רונצ\'י</b></p><p>מטעמים מהמטבח הקוצ\'יני</p><p>כפתור: <b>להזמנה</b></p></div><p>ברקע: תמונה שלך עם צלחת פסטלים במטבח.</p>' +
+       '<p class="ask">את התמונה הזו יצרתי במחשב מתוך התמונות שלך. <b>האם הפנים נראות כמוך?</b> אם משהו נראה לך זר, תכתבי לי.</p>' },
+   { id: "menu", title: "התפריט העליון", role: "השורה שנשארת למעלה בכל האתר", see: { route: "/", el: "#top" },
+     html: '<p>קייטרינג · פלרום · המאהל · הסדנה · הסיפור של רונית · וכפתור <b>להזמנה</b></p><p class="small muted">כשגוללים למטה מופיע גם כפתור וואטסאפ עגול בפינה.</p>' },
+   { id: "catering", title: "01 · קייטרינג לשבת ולאירועים", role: "טעימה, ומשם לתפריט ההזמנה", see: { route: "/", el: "#catering" },
+     html: '<div class="quote"><p>עוף בתבלינים, דושה עם צ\'אמנדי ותבשילים שמתבשלים לאט, כמו שבישלו אצלנו במושב. מזמינים מראש, ואוספים אוכל חם ומוכן לשולחן השבת.</p><p class="small">מינימום 5 מנות · איסוף עצמי או משלוח</p></div>' +
+       thumbs([["catering-plate", "צלחת מלאה"], ["catering-chicken", "מולוורצ'י"], ["catering-dosa", "מסאלה דושה"]]) },
+   { id: "pelarom", title: "02 · פלרום: חטיפים לפי קילו", role: "טעימה, ומשם לתפריט ההזמנה", see: { route: "/", el: "#pelarom" },
+     html: '<div class="quote"><p>פסטלים, קרטלה, כדורי חובה ועוד חטיפים קוצ\'יניים, טריים או קפואים הביתה. מוציאים מהמקפיא, מטגנים, והאורחים כבר מבקשים עוד.</p><p class="small">150 ₪ לקילו · מינימום 2 קילו</p></div>' +
+       thumbs([["pelarom-pastels", "אד'ה מטוגן"], ["pelarom-kartala", "קרטלה"], ["pelarom-achappam", "אצ'פם"]]) },
+   { id: "mahal", title: "03 · המאהל: אירוח עד 20 איש", role: "טעימה. בינתיים הכפתור מוביל לטופס הפנייה, עד שיהיה דף למאהל", see: { route: "/", el: "#mahal" },
+     html: '<div class="quote"><p>יום הולדת, מפגש משפחתי או ערב עם חברות. אתם מביאים את האנשים, ואני מבשלת ומגישה ארוחה קוצ\'ינית מלאה במאהל.</p></div>' +
+       thumbs([["mahal-view", "השולחן הארוך"], ["mahal-inside", "מבט פנימה"], ["mahal-table", "מוכנים לאורחים"]]) },
+   { id: "workshop", title: "04 · סדנת ניהול זמן בבישול", role: "טעימה. בינתיים הכפתור מוביל לטופס הפנייה, עד שיהיה דף לסדנה", see: { route: "/", el: "#workshop" },
+     html: '<div class="quote"><p>איך מבשלים לשבת בלי לבלות את כל יום שישי במטבח. בסדנה מתכננים יחד, ותוך כדי מבשלים מאכלים קוצ\'יניים וטועמים.</p></div>' +
+       thumbs([["workshop-pastels", "מקפלים פסטלים"], ["workshop-frying", "מטגנים אצ'פם"], ["workshop-mould", "תבנית הפרחים"]]) },
+   { id: "story", title: "נעים להכיר, אני רונית", role: "כמה שורות עלייך, בגוף ראשון", see: { route: "/", el: "#story" },
+     html: '<div class="quote"><p>גדלתי במושב קוצ\'יני, במטבח של אמא. שם למדתי שאוכל טוב מתבשל לאט, ושהתבלינים צריכים זמן.</p><p>כבר עשר שנים אני מבשלת לאירועים, לשבתות ולמשפחות שמתגעגעות לטעם של הבית.</p><p>היום אני מכינה במטבח שלי קייטרינג, חטיפים לפי קילו וארוחות במאהל, ומלמדת בסדנאות איך מבשלים לשבת בלי לבלות את כל יום שישי במטבח.</p><p>והמשפט שאני הכי אוהבת לשמוע: "הרגשתי שחזרתי הביתה".</p></div>' +
+       '<p class="ask">כתבתי את זה בשמך, ממה שאני יודעת. <b>תתקני כל מילה שלא מדויקת או שלא נשמעת כמוך.</b></p>' },
+   { id: "testimonials", title: "מה אומרים אחרי הארוחה", role: "המלצות של לקוחות", see: { route: "/", el: "#testimonials-title" },
+     html: '<p>כרגע יש כאן 4 מקומות ריקים: קייטרינג לשבת, המאהל, פלרום והסדנה. אני לא ממציאה המלצות, אז הן מחכות לך. (פירוט בחלק "מה אני צריכה ממך".)</p>' },
+   { id: "contact", title: "רוצים להזמין?", role: "טופס פנייה קצר בסוף הדף", see: { route: "/", el: "#order" },
+     html: '<div class="quote"><p>השאירו פרטים, ורונית תחזור אליכם לתאם תפריט, כמויות ותאריך.</p></div><p>השדות: שם מלא, טלפון, מה רוצים להזמין, תאריך, כמה אנשים והערות. יש גם קישור לוואטסאפ.</p>' },
+   { id: "footer", title: "התחתית", role: "הפרטים שלך, וקישורים לכל האתר", see: { route: "/", el: "footer" },
+     html: '<ul><li>וואטסאפ וטלפון: 054-815-4929</li><li>איסוף עצמי מ<b>[המקום]</b>. עוד חסר לי מאיפה.</li><li>משלוח בתוספת תשלום</li><li>קישורים לכל הדפים, תקנון והצהרת נגישות</li></ul>' }
+ ]},
+ { id: "order", title: "דף ההזמנה", lead: "כאן לקוחות מזמינים: בוחרים מנות, בוחרים יום, משאירים פרטים, ואת חוזרת אליהם לאשר ולתאם תשלום. אין תשלום באתר בשלב הזה.", cards: [
+   { id: "order-catering", title: "שלב 1 · קייטרינג: מה מזמינים?", role: "המנות והמחירים, מתוך המחירון שלך", see: { route: "/order?start=catering" },
+     html: '<p><b>מנות עיקריות</b> <span class="est">(כתבתי "למגש" בתור ניחוש)</span></p>' + menu([
+       ["עוף חריף (מולוורצ'י)", 150], ["עוף עם תפו\"א (פוזקו)", 160], ["עוף פוליצ'י", 150], ["בשר (איספטי)", 480], ["דגים (פוליצ'י)", 450], ["דושה", 75],
+       ["אווצ'רי", 100], ["קארי", 120], ["6 אפום", 100], ["2 אפום סיר פלא", 130], ["חובה", 90], ["צ'אמנדי", 100]]) +
+       '<p><b>מטוגנים</b> (ליחידה, מזמינים 5, 10, 15...)</p>' + menu([["פסטל בשרי", 8], ["פסטל תפו\"א", 7], ["בונד'ה", 7], ["פד'פוד'ה", 5], ["פונגלום", 4], ["קארטלה פסטל", 9], ["אד'ה (מתוק)", 9]]) +
+       '<p><b>קינוחים</b> <span class="est">("למגש" בתור ניחוש)</span></p>' + menu([["פייסום (סהורי-טפיוקה)", 100], ["פייסום עדשים", 100]]) +
+       '<p class="ask">שווה לבדוק: האם השמות כתובים נכון? חסרה מנה? יש מחיר שהשתנה?</p>' },
+   { id: "order-pelarom", title: "שלב 1 · פלרום: מה מזמינים?", role: "החטיפים לפי קילו, והקפואים", see: { route: "/order?start=palaharam" },
+     html: '<p><b>חטיפים</b>: 150 ₪ לקילו, מינימום 2 קילו מכל הסוגים יחד, בקפיצות של חצי קילו.</p><p>נולה מלה (ביסלי) · צ\'ידה · קויילפם · אצ\'פם (פרחים) · קשנום חריף · צ\'יפפום · צ\'קונד\'ה · קראקלה (שמונה)</p>' +
+       '<p><b>קפואים</b> <span class="est">(בלי מחיר, וכתבתי "לשקית" בתור ניחוש)</span>: פסטל קפוא · קרטלה קפואה · כדורי חובה קפואים · פונגלום קפוא</p>' },
+   { id: "order-date", title: "שלב 2 · לאיזה יום?", role: "לוח שנה שמראה רק ימים פנויים", see: { route: "/order?start=catering" },
+     html: '<p>כרגע: אפשר להזמין <b>3 ימים מראש</b> לפחות ועד 3 חודשים קדימה. <b>שבת סגורה.</b> את יכולה לחסום ימים בעצמך.</p><p class="small muted">כדי לראות את השלב הזה באתר: מוסיפים מנה אחת ולוחצים "המשך".</p>' },
+   { id: "order-details", title: "שלב 3 · הפרטים של הלקוח", role: "כדי שתוכלי לחזור אליהם", see: { route: "/order?start=catering" },
+     html: '<ul><li>שם וטלפון</li><li>איך האוכל מגיע: <b>איסוף עצמי</b> מהמטבח שלך, או <b>משלוח</b> ("המחיר יתואם עם רונית")</li><li>תיבה לסימון: <b>כשרות מהודרת (מחפוד)</b>, בתוספת תשלום שתתואם איתך</li><li>הערות: אלרגיות, שעת איסוף, בקשות מיוחדות</li></ul>' },
+   { id: "order-thanks", title: "שלב 4 · סיכום ותודה", role: "מה הלקוח רואה בסוף", see: { route: "/order?start=catering" },
+     html: '<div class="quote"><p>ההזמנה הגיעה לרונית</p><p>רונית תחזור אליכם לאשר את ההזמנה ולתאם תשלום.</p><p>רוצים להוסיף משהו? וואטסאפ לרונית</p></div>' },
+   { id: "order-ronit", title: "הגרסה שלך: הזמנה טלפונית", role: "בשבילך, כשמישהו מזמין בטלפון", see: { route: "/ronit" },
+     html: '<p>אותו תפריט בדיוק, אבל את ממלאת אותו בשם הלקוח תוך כדי השיחה. אפשר לשים אותו כאייקון במסך הבית של הטלפון. ההזמנה נשמרת ברשימת ההזמנות שלך.</p>' }
+ ]},
+ { id: "next", title: "הדפים שעוד לא בנויים", lead: "את אלה אבנה אחרי שנסגור את מה שיש. ככה אני מתכננת כל דף, מלמעלה למטה. אם משהו לא מתאים לך, או שחסר משהו, כתבי לי.", cards: [
+   { id: "p-catering", title: "דף הקייטרינג", role: "מסביר ומוכר, ומשם להזמנה", html: list([
+     "פתיחה: כותרת במילים שלך, תמונה של שולחן מלא, וכפתור להזמנה", "מי זאת רונית: כמה שורות ותמונה שלך במטבח",
+     "איך זה עובד, ב-3 צעדים: בוחרים מנות ← בוחרים תאריך ← רונית חוזרת לאשר", "טעימה מהתפריט, עם שורת הסבר לכל מנה, למי שלא מכיר",
+     "המלצות", "שאלות נפוצות: כמה זמן מראש, איסוף ומשלוח, כשרות, מינימום, שינויים", "בסוף: להזמנה, ו\"רוצים גם משהו לנשנש?\" שמוביל לפלרום"]) },
+   { id: "p-pelarom", title: "דף הפלרום", role: "החטיפים ההודיים", html: list([
+     "פתיחה: החטיפים שלך, 150 ₪ לקילו, מינימום 2 קילו, וכפתור להזמנה", "8 החטיפים, לכל אחד תמונה ושורת הסבר", "למה זה מתאים: לאירוח, למתנה, לחגים", "בסוף: להזמנה"]) },
+   { id: "p-mahal", title: "דף המאהל", role: "אירוח פרטי עד 20 איש", html: list([
+     "פתיחה: הסרטון של הכניסה לאוהל, כותרת, וכפתור \"לבדוק תאריך\"", "מה זה המאהל", "התפריט לאירוח: 2 מנות עיקריות, 2 תוספות, 2 תבשילי ירקות וקינוח, לבחירה",
+     "לאילו אירועים זה מתאים", "מה כלול, ומחיר \"החל מ-\"", "גלריית תמונות", "טופס פנייה: תאריך, כמה אורחים, סוג האירוע, שם וטלפון"]) },
+   { id: "p-workshop", title: "דף הסדנה", role: "הדלת למי שעוד לא מכיר את האוכל הקוצ'יני", html: list([
+     "פתיחה: ניהול זמן בבישול, ותוך כדי מכינים מאכלים קוצ'יניים, וכפתור להרשמה", "מה לומדים ומה מבשלים", "פרטים: כמה זמן, איפה, כמה משתתפות, מחיר",
+     "תאריכים קרובים", "טופס הרשמה. בינתיים בלי תשלום באתר, ואת חוזרת אליהן"]) },
+   { id: "p-story", title: "הסיפור של רונית", role: "הסיפור המלא שלך", html: list([
+     "פתיחה: \"אני רונית. בת 61, קוצ'ינית, וגדלתי במושב של קוצ'ינים.\" ותמונה", "המתכונים מאמא, מסבתא ומחמותי",
+     "\"אל תפחדו לנסות\": למי שלא מכיר את האוכל", "\"אוכל זה לא רק מה שיש בצלחת. זה זיכרונות, זה משפחה, וזה הבית.\"", "בסוף: להזמנה, והמאהל"]) +
+     '<p class="small muted">הטקסט מגיע מהמסמך "אודות" שכתבת, עם עריכה קלה.</p>' }
+ ]},
+ { id: "needs", title: "מה אני צריכה ממך", lead: "בלי הדברים האלה אני לא יכולה לסיים את האתר. אפשר לענות בקצרה, ואם אין לך עדיין תשובה, תכתבי \"לא יודעת\". תמונות וצילומי מסך שלחי לי בוואטסאפ.", cards: [
+   { group: "פרטים להזמנות" },
+   { id: "n-units", title: "מה זה \"מנה\" אצלך?", html: '<p>במחירון כתוב עוף 150, בשר 480, דושה 75, אבל לא כתוב על מה המחיר. <b>על מה המחיר בכל מנה?</b> מגש, קילו או יחידה? וכמה אנשים מגש כזה מאכיל?</p>' },
+   { id: "n-frozen", title: "מחירים לקפואים", html: '<p>פסטל, קרטלה, כדורי חובה ופונגלום קפואים: כמה עולה כל אחד, ועל מה המחיר? שקית? כמה יחידות בשקית?</p>' },
+   { id: "n-desc", title: "שורת הסבר למנות", html: '<p>למי שלא מכיר את האוכל: שורה אחת שמסבירה מה זה. חסרה לי שורה ל: עוף חריף, עוף עם תפו"א, עוף פוליצ\'י, בשר, דגים, אווצ\'רי, קארי, אפום, אפום סיר פלא, חובה, פד\'פוד\'ה, פונגלום, קארטלה, אד\'ה, נולה מלה, קויילפם, קשנום, צ\'יפפום, צ\'קונד\'ה, קראקלה.</p>' },
+   { id: "n-days", title: "כמה זמן מראש, ומתי סגור?", html: '<p>כמה ימים לפני צריך להזמין? חוץ משבת, יש ימים שאת לא עובדת, למשל ערבי חג? המינימום של 5 מנות בקייטרינג עדיין נכון?</p>' },
+   { id: "n-pickup", title: "איסוף ומשלוח", html: '<p>מאיפה אוספים? מה לכתוב באתר: רק את היישוב, או כתובת מלאה? לאילו אזורים יש משלוח, וכמה הוא עולה?</p>' },
+   { id: "n-kosher", title: "כשרות מהודרת (מחפוד)", html: '<p>כמה עולה התוספת? ולכל ההזמנה או לכל מנה?</p>' },
+   { id: "n-reply", title: "תוך כמה זמן את חוזרת?", html: '<p>מה לכתוב ללקוח אחרי שהוא שולח הזמנה או פנייה: "רונית תחזור אליכם תוך..."?</p>' },
+   { group: "המאהל והסדנה" },
+   { id: "n-mahal", title: "המאהל", html: '<p>מה כלול באירוח? כמה שעות? מה המחיר "החל מ-"? לאילו אירועים הוא מתאים? והתפריט לאירוח שבמחירון שייך למאהל? כמה הוא עולה לאדם?</p>' },
+   { id: "n-workshop", title: "הסדנה", html: '<p>מה המחיר? כמה זמן היא נמשכת? איפה? כמה משתתפות? מה מבשלים? יש תאריכים קבועים, או רק קבוצות סגורות?</p>' },
+   { group: "המלצות, תמונות ורשתות" },
+   { id: "n-testimonials", title: "3–4 המלצות", html: '<p>מלקוחות אמיתיים, במילים שלהם. ליד כל אחת: שם, ועל מה (קייטרינג, מאהל, פלרום או סדנה). אפשר להעתיק לכאן, או לשלוח לי צילומי מסך מהוואטסאפ.</p>' },
+   { id: "n-photos", title: "תמונות", html: '<p>חסרות לי:</p><ul><li>תמונות של החטיפים מהפלרום. כמעט אין לי.</li><li>תמונות שלך במטבח, אמיתיות.</li><li>אם יש, תמונות ישנות של המשפחה, לסיפור שלך.</li></ul><p>שלחי לי בוואטסאפ, וכאן תכתבי מה שלחת.</p>' },
+   { id: "n-social", title: "אינסטגרם ופייסבוק", html: '<p>יש לך עמודים? מה הקישורים או השמות שלהם?</p>' },
+   { group: "ולסיום" },
+   { id: "n-general", title: "משהו כללי", html: '<p>איך האתר מרגיש לך? משהו שחסר לך בו, או משהו שהיית רוצה אחרת?</p>' }
+ ]}
+];
+
+function thumbs(arr) {
+  return '<div class="thumbs">' + arr.map(function (t) {
+    return '<figure><img src="' + IMG + t[0] + '.jpg" alt="" loading="lazy"><figcaption>' + t[1] + '</figcaption></figure>';
+  }).join("") + "</div>";
+}
+function menu(arr) {
+  return '<ul class="menu-list">' + arr.map(function (m) { return "<li><span>" + m[0] + "</span><span>" + m[1] + " ₪</span></li>"; }).join("") + "</ul>";
+}
+function list(arr) { return "<ul>" + arr.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
+
+/* ---------- render ---------- */
+var data = {};
+try { data = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { data = {}; }
+data.answers = data.answers || {};
+
+var root = document.getElementById("parts");
+PARTS.forEach(function (part, pi) {
+  var sec = document.createElement("section");
+  sec.className = "part"; sec.id = "part-" + part.id;
+  sec.setAttribute("aria-labelledby", "h-" + part.id);
+  sec.innerHTML = '<div class="part-head"><span class="part-num">0' + (pi + 1) + '</span><h2 id="h-' + part.id + '">' + part.title + '</h2></div><p class="part-lead">' + part.lead + "</p>";
+  part.cards.forEach(function (c) {
+    if (c.group) { var g = document.createElement("h3"); g.className = "q-group hand"; g.textContent = c.group; sec.appendChild(g); return; }
+    var card = document.createElement("article");
+    card.className = "card";
+    var fid = "f-" + c.id;
+    var label = part.id === "needs" ? "התשובה שלך" : part.id === "next" ? "מה להוסיף, להוריד או לשנות?" : "מה לשנות כאן?";
+    card.innerHTML =
+      '<div class="card-head"><div><h3>' + c.title + "</h3>" + (c.role ? '<p class="role">' + c.role + "</p>" : "") + "</div>" +
+      (c.see ? '<button type="button" class="see">לראות באתר</button>' : "") + "</div>" +
+      c.html + '<label class="fl" for="' + fid + '">' + label + '</label><textarea id="' + fid + '" rows="3"></textarea>';
+    var ta = card.querySelector("textarea");
+    ta.value = data.answers[c.id] || "";
+    mark(card, ta.value);
+    ta.addEventListener("input", function () { data.answers[c.id] = ta.value; mark(card, ta.value); save(); });
+    if (c.see) card.querySelector(".see").addEventListener("click", function () { showInSite(c.see); });
+    sec.appendChild(card);
+  });
+  root.appendChild(sec);
+});
+
+function mark(card, v) { card.classList.toggle("has-text", !!v.trim()); }
+
+var saveTimer;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+    status();
+  }, 250);
+}
+function filledCount() { return Object.keys(data.answers).filter(function (k) { return (data.answers[k] || "").trim(); }).length; }
+function status() {
+  var n = filledCount(), s = document.getElementById("status");
+  var txt = n === 0 ? "עוד לא כתבת כלום" : n === 1 ? "כתבת בכרטיס אחד · נשמר ✓" : "כתבת ב-" + n + " כרטיסים · נשמר ✓";
+  if (data.sentAt) txt += " · נשלח לאילה ב-" + data.sentAt;
+  s.textContent = txt;
+}
+status();
+
+/* ---------- the site window ---------- */
+// The site gets most of the screen (desktop layout from ~1500px screens), the notes a strip on the right.
+function layout() {
+  var W = screen.availWidth || 1280, H = screen.availHeight || 800, L = screen.availLeft || 0, T = screen.availTop || 0;
+  var siteW = Math.max(W - 480, Math.round(W * 0.6));
+  return { site: "popup=yes,width=" + siteW + ",height=" + H + ",left=" + L + ",top=" + T,
+           side: "popup=yes,width=" + (W - siteW) + ",height=" + H + ",left=" + (L + siteW) + ",top=" + T };
+}
+var isSide = /[?&]side=1/.test(location.search);
+if (isSide) document.getElementById("setup").hidden = true;
+document.getElementById("open-side").addEventListener("click", function () {
+  var w = window.open(location.href.split("?")[0].split("#")[0] + "?side=1", "ronchi-review", layout().side);
+  if (w) { document.getElementById("setup").hidden = true; document.getElementById("moved").hidden = false; }
+});
+// the side window saves too: keep this tab in sync if it is used again
+window.addEventListener("storage", function (e) {
+  if (e.key !== STORE || !e.newValue) return;
+  try { data = JSON.parse(e.newValue); data.answers = data.answers || {}; } catch (err) { return; }
+  document.querySelectorAll("article.card textarea").forEach(function (ta) {
+    var v = data.answers[ta.id.slice(2)] || "";
+    if (ta.value !== v) { ta.value = v; mark(ta.closest("article"), v); }
+  });
+  status();
+});
+
+var siteWin = null;
+function openSite(path) {
+  var url = SITE + "#" + (path || "/");
+  // a named window: clicking again reuses it instead of opening another one
+  siteWin = window.open("", "ronchi-site", layout().site);
+  if (!siteWin) { window.open(url, "_blank"); return null; } // popups blocked: at least show the site in a tab
+  var cur = "", fresh = false;
+  try { cur = siteWin.location.href; } catch (e) {}
+  if (!cur || cur === "about:blank" || cur.indexOf(SITE) !== 0) { siteWin.location.href = url; fresh = true; }
+  siteWin.focus();
+  return { w: siteWin, fresh: fresh };
+}
+document.getElementById("open-site").addEventListener("click", function () { openSite("/"); });
+
+function showInSite(see) {
+  var o = openSite(see.route);
+  if (!o) return;
+  var w = o.w;
+  if (!o.fresh) {
+    var routeNow = "";
+    try { routeNow = (w.location.hash || "#/").slice(1) || "/"; } catch (e) {}
+    if (routeNow !== see.route && !(see.route === "/" && routeNow.split("?")[0] === "/")) {
+      try { w.location.hash = "#" + see.route; } catch (e) { w.location.href = SITE + "#" + see.route; }
+    }
+  }
+  if (!see.el) { try { w.scrollTo(0, 0); } catch (e) {} return; }
+  var tries = 0;
+  (function find() {
+    var el = null;
+    try { el = w.document.querySelector(see.el); } catch (e) {}
+    if (el) {
+      var y = el.getBoundingClientRect().top + w.scrollY - (see.el === "#top" ? 0 : 90);
+      w.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      return;
+    }
+    if (++tries < 100) setTimeout(find, 100);
+  })();
+}
+
+/* ---------- sending ---------- */
+function collect() {
+  return PARTS.map(function (p) {
+    return { title: p.title, items: p.cards.filter(function (c) { return c.id; }).map(function (c) {
+      return { title: c.title, text: (data.answers[c.id] || "").trim() };
+    }) };
+  });
+}
+function asText() {
+  var out = ["תיקונים מרונית", ""];
+  collect().forEach(function (p) {
+    var items = p.items.filter(function (i) { return i.text; });
+    if (!items.length) return;
+    out.push("== " + p.title + " ==");
+    items.forEach(function (i) { out.push("* " + i.title, i.text, ""); });
+  });
+  return out.join("\n");
+}
+function say(kind, text) {
+  var m = document.getElementById("msg");
+  m.className = "msg show " + kind; m.textContent = text;
+}
+document.getElementById("send").addEventListener("click", function () {
+  if (!filledCount()) { say("bad", "עוד לא כתבת כלום. כותבים בתיבות שליד הכרטיסים, ואז שולחים."); return; }
+  var btn = this; btn.disabled = true; btn.textContent = "שולחת...";
+  fetch(SENDER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ token: TOKEN, pages: collect() }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.error || "failed");
+      var d = new Date();
+      data.sentAt = d.toLocaleDateString("he-IL") + " " + d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+      try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+      status();
+      say("good", "נשלח לאילה ✓ תודה! אם תיזכרי במשהו, אפשר להוסיף ולשלוח שוב. הכל נשאר כאן.");
+    })
+    .catch(function () {
+      say("bad", "השליחה לא הצליחה, אבל שום דבר לא נמחק. נסי שוב בעוד רגע. אם זה לא עובד, לחצי \"העתקה\" והדביקי לאילה בוואטסאפ.");
+    })
+    .then(function () { btn.disabled = false; btn.textContent = "שליחה לאילה"; });
+});
+document.getElementById("copy").addEventListener("click", function () {
+  if (!filledCount()) { say("bad", "עוד אין מה להעתיק."); return; }
+  var t = asText();
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+    .then(function () { say("good", "הועתק ✓ עכשיו פותחים את הוואטסאפ של אילה, ולוחצים Ctrl+V."); })
+    .catch(function () { say("bad", "ההעתקה לא הצליחה. נסי שוב, או שלחי לאילה צילום מסך."); });
+});
+</script>
+</body>
+</html>
