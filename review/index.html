@@ -115,17 +115,23 @@ textarea:focus { border-color: var(--kurkum); outline: none; }
   <div id="setup">
     <p><b>מתחילים בשתי לחיצות:</b></p>
     <div class="screens" aria-hidden="true"><div class="s1" style="flex:1.8">האתר</div><div class="s2">הדף הזה</div></div>
-    <p class="center" style="margin:16px 0 10px"><button class="btn btn-main" type="button" id="open-site">1. פתחי את האתר</button></p>
-    <p class="center" style="margin:0 0 16px"><button class="btn btn-line" type="button" id="open-side">2. פתחי את הדף הזה בצד ימין</button></p>
-    <p class="small muted center">האתר נפתח בצד שמאל של המסך, והדף הזה ברצועה בצד ימין.</p>
+    <div id="setup-main">
+      <p class="center" style="margin:16px 0 10px"><button class="btn btn-main" type="button" id="open-side">1. פתחי את הדף הזה בצד ימין</button></p>
+      <p class="small muted center">נפתח חלון צר בצד ימין של המסך. שם יופיע הכפתור השני.</p>
+    </div>
+    <div id="setup-side" hidden>
+      <p class="center" style="margin:16px 0 10px"><button class="btn btn-main" type="button" id="open-site">2. פתחי את האתר</button></p>
+      <p class="small muted center">האתר נפתח בחלון גדול משמאל.</p>
+    </div>
+    <p id="blocked" class="calm small" hidden>החלון לא נפתח. בפינה של שורת הכתובת למעלה מופיע סימן קטן של חלון חסום: לוחצים עליו, בוחרים "תמיד לאפשר", ולוחצים שוב על הכפתור.</p>
   </div>
-  <p id="moved" class="calm" hidden><b>מעולה.</b> ממשיכים בחלון שבצד ימין. את החלון הזה אפשר להשאיר מאחור.</p>
+  <p id="moved" class="calm" hidden><b>מעולה.</b> ממשיכים בחלון שבצד ימין. בחלון הזה כבר לא צריך לגעת.</p>
   <ol>
-    <li>עוברים על הכרטיסים לפי הסדר. בכל כרטיס, הכפתור <b>"לראות באתר"</b> מגלגל את האתר בדיוק לחלק הזה.</li>
-    <li>כותבים בתיבות מה לשנות, מה לא מדויק, ומה חסר. כל מה שכותבים נשמר לבד, ואפשר להפסיק ולחזור מחר.</li>
+    <li>עוברים על הכרטיסים לפי הסדר. בכרטיסים של האתר יש כפתור <b>"לראות באתר"</b>, והוא מראה לך באתר בדיוק את החלק הזה.</li>
+    <li>כותבים בתיבות מה לשנות, מה לא מדויק, ומה חסר. כל מה שכותבים נשמר לבד במחשב הזה, ואפשר להפסיק ולחזור מחר.</li>
     <li>בסוף לוחצים <b>"שליחה לאילה"</b> בפס שבתחתית.</li>
   </ol>
-  <p class="calm small"><b>אפשר לנסות הכל בלי חשש.</b> האתר עוד לא מחובר לשום דבר. אם תמלאי הזמנה או טופס, הם לא יישלחו לאף אחד.</p>
+  <p class="calm small"><b>אפשר לנסות הכול בלי חשש.</b> האתר עוד לא מחובר לשום דבר. אם תמלאי הזמנה או טופס, הם לא יישלחו לאף אחד.</p>
   <p class="small muted" style="margin:14px 0 0">מה כדאי לבדוק: האם הטקסט נשמע כמוך? יש משהו לא נכון? תמונה שלא מתאימה? משהו חסר?</p>
 </section>
 
@@ -156,10 +162,10 @@ var SITE = new URL("../", location.href).href; // the site lives one folder up
 // see: {route: hash route of the site, el: element id/selector to scroll to}
 var IMG = "../img/album/";
 var PARTS = [
- { id: "home", title: "דף הבית", lead: "זה הדף הראשון שרואים. הוא נותן טעימה מכל מה שאת עושה, ומכל טעימה עוברים לדף המלא.", cards: [
+ { id: "home", title: "דף הבית", lead: "זה הדף הראשון שרואים. הוא נותן טעימה מכל מה שאת עושה. בהמשך, מכל טעימה יעברו לדף המלא.", cards: [
    { id: "hero", title: "מסך הפתיחה", role: "הדבר הראשון שרואים כשנכנסים לאתר", see: { route: "/", el: "#top" },
      html: '<div class="quote"><p><b>רונצ\'י</b></p><p>מטעמים מהמטבח הקוצ\'יני</p><p>כפתור: <b>להזמנה</b></p></div><p>ברקע: תמונה שלך עם צלחת פסטלים במטבח.</p>' +
-       '<p class="ask">את התמונה הזו יצרתי במחשב מתוך התמונות שלך. <b>האם הפנים נראות כמוך?</b> אם משהו נראה לך זר, תכתבי לי.</p>' },
+       '<p class="ask">את התמונה הזו יצרתי במחשב מתוך התמונות שלך. <b>האם הפנים נראות כמוך?</b> אם משהו נראה לך זר, כתבי לי.</p>' },
    { id: "menu", title: "התפריט העליון", role: "השורה שנשארת למעלה בכל האתר", see: { route: "/", el: "#top" },
      html: '<p>קייטרינג · פלרום · המאהל · הסדנה · הסיפור של רונית · וכפתור <b>להזמנה</b></p><p class="small muted">כשגוללים למטה מופיע גם כפתור וואטסאפ עגול בפינה.</p>' },
    { id: "catering", title: "01 · קייטרינג לשבת ולאירועים", role: "טעימה, ומשם לתפריט ההזמנה", see: { route: "/", el: "#catering" },
@@ -174,42 +180,46 @@ var PARTS = [
    { id: "workshop", title: "04 · סדנת ניהול זמן בבישול", role: "טעימה. בינתיים הכפתור מוביל לטופס הפנייה, עד שיהיה דף לסדנה", see: { route: "/", el: "#workshop" },
      html: '<div class="quote"><p>איך מבשלים לשבת בלי לבלות את כל יום שישי במטבח. בסדנה מתכננים יחד, ותוך כדי מבשלים מאכלים קוצ\'יניים וטועמים.</p></div>' +
        thumbs([["workshop-pastels", "מקפלים פסטלים"], ["workshop-frying", "מטגנים אצ'פם"], ["workshop-mould", "תבנית הפרחים"]]) },
-   { id: "story", title: "נעים להכיר, אני רונית", role: "כמה שורות עלייך, בגוף ראשון", see: { route: "/", el: "#story" },
+   { id: "story", title: "נעים להכיר, אני רונית", role: "כמה שורות עלייך, כאילו את מספרת", see: { route: "/", el: "#story" },
      html: '<div class="quote"><p>גדלתי במושב קוצ\'יני, במטבח של אמא. שם למדתי שאוכל טוב מתבשל לאט, ושהתבלינים צריכים זמן.</p><p>כבר עשר שנים אני מבשלת לאירועים, לשבתות ולמשפחות שמתגעגעות לטעם של הבית.</p><p>היום אני מכינה במטבח שלי קייטרינג, חטיפים לפי קילו וארוחות במאהל, ומלמדת בסדנאות איך מבשלים לשבת בלי לבלות את כל יום שישי במטבח.</p><p>והמשפט שאני הכי אוהבת לשמוע: "הרגשתי שחזרתי הביתה".</p></div>' +
-       '<p class="ask">כתבתי את זה בשמך, ממה שאני יודעת. <b>תתקני כל מילה שלא מדויקת או שלא נשמעת כמוך.</b></p>' },
+       '<p>ליד הטקסט יש תמונה שלך עם צלחת פסטלים, וכפתור "לסיפור המלא", שיעבוד כשיהיה דף לסיפור.</p>' +
+       '<p class="ask">כתבתי את זה בשמך, ממה שאני יודעת. <b>תקני כל מילה שלא מדויקת או שלא נשמעת כמוך.</b> "עשר שנים" זה ניחוש שלי: כמה שנים באמת? וגם התמונה כאן נוצרה במחשב. האם את נראית בה כמו שאת?</p>' },
    { id: "testimonials", title: "מה אומרים אחרי הארוחה", role: "המלצות של לקוחות", see: { route: "/", el: "#testimonials-title" },
      html: '<p>כרגע יש כאן 4 מקומות ריקים: קייטרינג לשבת, המאהל, פלרום והסדנה. אני לא ממציאה המלצות, אז הן מחכות לך. (פירוט בחלק "מה אני צריכה ממך".)</p>' },
    { id: "contact", title: "רוצים להזמין?", role: "טופס פנייה קצר בסוף הדף", see: { route: "/", el: "#order" },
      html: '<div class="quote"><p>השאירו פרטים, ורונית תחזור אליכם לתאם תפריט, כמויות ותאריך.</p></div><p>השדות: שם מלא, טלפון, מה רוצים להזמין, תאריך, כמה אנשים והערות. יש גם קישור לוואטסאפ.</p>' },
    { id: "footer", title: "התחתית", role: "הפרטים שלך, וקישורים לכל האתר", see: { route: "/", el: "footer" },
-     html: '<ul><li>וואטסאפ וטלפון: 054-815-4929</li><li>איסוף עצמי מ<b>[המקום]</b>. עוד חסר לי מאיפה.</li><li>משלוח בתוספת תשלום</li><li>קישורים לכל הדפים, תקנון והצהרת נגישות</li></ul>' }
+     html: '<div class="quote"><p>אוכל קוצ\'יני ביתי לשבת, לאירועים ולמאהל.</p></div><ul><li>וואטסאפ וטלפון: 054-815-4929</li><li>איסוף עצמי מ<b>[המקום]</b>. עוד חסר לי מאיפה.</li><li>משלוח בתוספת תשלום</li><li>קישורים לכל הדפים, תקנון והצהרת נגישות</li></ul>' }
  ]},
- { id: "order", title: "דף ההזמנה", lead: "כאן לקוחות מזמינים: בוחרים מנות, בוחרים יום, משאירים פרטים, ואת חוזרת אליהם לאשר ולתאם תשלום. אין תשלום באתר בשלב הזה.", cards: [
+ { id: "order", title: "דף ההזמנה", lead: "כאן לקוחות מזמינים: בוחרים מנות, בוחרים יום, משאירים פרטים, ואת חוזרת אליהם לאשר ולתאם תשלום. אין תשלום באתר בשלב הזה. וגם עכשיו ההזמנה לא נשלחת לשום מקום, אז אפשר לנסות בחופשיות.", cards: [
    { id: "order-catering", title: "שלב 1 · קייטרינג: מה מזמינים?", role: "המנות והמחירים, מתוך המחירון שלך", see: { route: "/order?start=catering" },
      html: '<p><b>מנות עיקריות</b> <span class="est">(כתבתי "למגש" בתור ניחוש)</span></p>' + menu([
        ["עוף חריף (מולוורצ'י)", 150], ["עוף עם תפו\"א (פוזקו)", 160], ["עוף פוליצ'י", 150], ["בשר (איספטי)", 480], ["דגים (פוליצ'י)", 450], ["דושה", 75],
        ["אווצ'רי", 100], ["קארי", 120], ["6 אפום", 100], ["2 אפום סיר פלא", 130], ["חובה", 90], ["צ'אמנדי", 100]]) +
        '<p><b>מטוגנים</b> (ליחידה, מזמינים 5, 10, 15...)</p>' + menu([["פסטל בשרי", 8], ["פסטל תפו\"א", 7], ["בונד'ה", 7], ["פד'פוד'ה", 5], ["פונגלום", 4], ["קארטלה פסטל", 9], ["אד'ה (מתוק)", 9]]) +
        '<p><b>קינוחים</b> <span class="est">("למגש" בתור ניחוש)</span></p>' + menu([["פייסום (סהורי-טפיוקה)", 100], ["פייסום עדשים", 100]]) +
-       '<p class="ask">שווה לבדוק: האם השמות כתובים נכון? חסרה מנה? יש מחיר שהשתנה?</p>' },
+       '<p><b>שורות ההסבר שכבר כתבתי:</b> דושה: "פנקייק דק של אורז ועדשים." · צ\'אמנדי: "צ\'אטני קוקוס, הולך מצוין עם דושה." · פסטל בשרי: "חצי ירח ממולא בשר, עם השוליים הקלועים." · פסטל תפו"א: "חצי ירח ממולא תפוחי אדמה מתובלים." · בונד\'ה: "כדור תפוחי אדמה מתובל בציפוי פריך." · פייסום (שניהם): "קינוח מתוק וקרמי של טפיוקה / של עדשים."</p>' +
+       '<p class="ask">שווה לבדוק: האם השמות כתובים נכון? (למשל "קארטלה" או "קרטלה"?) חסרה מנה? יש מחיר שהשתנה? ושורות ההסבר נכונות?</p>' },
    { id: "order-pelarom", title: "שלב 1 · פלרום: מה מזמינים?", role: "החטיפים לפי קילו, והקפואים", see: { route: "/order?start=palaharam" },
      html: '<p><b>חטיפים</b>: 150 ₪ לקילו, מינימום 2 קילו מכל הסוגים יחד, בקפיצות של חצי קילו.</p><p>נולה מלה (ביסלי) · צ\'ידה · קויילפם · אצ\'פם (פרחים) · קשנום חריף · צ\'יפפום · צ\'קונד\'ה · קראקלה (שמונה)</p>' +
-       '<p><b>קפואים</b> <span class="est">(בלי מחיר, וכתבתי "לשקית" בתור ניחוש)</span>: פסטל קפוא · קרטלה קפואה · כדורי חובה קפואים · פונגלום קפוא</p>' },
+       '<p><b>קפואים</b> <span class="est">(בלי מחיר, וכתבתי "לשקית" בתור ניחוש)</span>: פסטל קפוא · קרטלה קפואה · כדורי חובה קפואים · פונגלום קפוא</p>' +
+       '<p><b>שורות ההסבר שכבר כתבתי:</b> צ\'ידה: "כדורים קטנים ופריכים של קמח אורז." · אצ\'פם: "עוגיות פרח דקות ופריכות."</p>' +
+       '<p class="ask">בדף הבית, ליד הפלרום, יש תמונה עם הכיתוב "אד\'ה מטוגן". אבל אד\'ה נמצא אצלך ברשימת המטוגנים של הקייטרינג. מה נכון?</p>' },
    { id: "order-date", title: "שלב 2 · לאיזה יום?", role: "לוח שנה שמראה רק ימים פנויים", see: { route: "/order?start=catering" },
-     html: '<p>כרגע: אפשר להזמין <b>3 ימים מראש</b> לפחות ועד 3 חודשים קדימה. <b>שבת סגורה.</b> את יכולה לחסום ימים בעצמך.</p><p class="small muted">כדי לראות את השלב הזה באתר: מוסיפים מנה אחת ולוחצים "המשך".</p>' },
-   { id: "order-details", title: "שלב 3 · הפרטים של הלקוח", role: "כדי שתוכלי לחזור אליהם", see: { route: "/order?start=catering" },
+     html: '<p>כרגע: אפשר להזמין <b>3 ימים מראש</b> לפחות ועד 3 חודשים קדימה. <b>שבת סגורה.</b> בהמשך תוכלי לחסום ימים בעצמך, מאזור הניהול.</p><p class="small muted">כדי לראות את השלב הזה באתר: מוסיפים מנה אחת ולוחצים "להמשך".</p>' },
+   { id: "order-details", title: "שלב 3 · הפרטים של הלקוח", role: "כדי שתוכלי לחזור אליהם. כדי לראות באתר: אחרי שבוחרים תאריך, לוחצים \"להמשך\"",
      html: '<ul><li>שם וטלפון</li><li>איך האוכל מגיע: <b>איסוף עצמי</b> מהמטבח שלך, או <b>משלוח</b> ("המחיר יתואם עם רונית")</li><li>תיבה לסימון: <b>כשרות מהודרת (מחפוד)</b>, בתוספת תשלום שתתואם איתך</li><li>הערות: אלרגיות, שעת איסוף, בקשות מיוחדות</li></ul>' },
-   { id: "order-thanks", title: "שלב 4 · סיכום ותודה", role: "מה הלקוח רואה בסוף", see: { route: "/order?start=catering" },
+   { id: "order-thanks", title: "שלב 4 · סיכום ותודה", role: "מה הלקוח רואה בסוף. כדי לראות באתר: ממלאים פרטים ולוחצים \"להמשך\"",
      html: '<div class="quote"><p>ההזמנה הגיעה לרונית</p><p>רונית תחזור אליכם לאשר את ההזמנה ולתאם תשלום.</p><p>רוצים להוסיף משהו? וואטסאפ לרונית</p></div>' },
    { id: "order-ronit", title: "הגרסה שלך: הזמנה טלפונית", role: "בשבילך, כשמישהו מזמין בטלפון", see: { route: "/ronit" },
-     html: '<p>אותו תפריט בדיוק, אבל את ממלאת אותו בשם הלקוח תוך כדי השיחה. אפשר לשים אותו כאייקון במסך הבית של הטלפון. ההזמנה נשמרת ברשימת ההזמנות שלך.</p>' }
+     html: '<p>אותו תפריט בדיוק, אבל את ממלאת אותו בשם הלקוח תוך כדי השיחה. בהמשך תוכלי לשים אותו כאייקון במסך הבית של הטלפון, וכל הזמנה תישמר ברשימת ההזמנות שלך.</p>' }
  ]},
- { id: "next", title: "הדפים שעוד לא בנויים", lead: "את אלה אבנה אחרי שנסגור את מה שיש. ככה אני מתכננת כל דף, מלמעלה למטה. אם משהו לא מתאים לך, או שחסר משהו, כתבי לי.", cards: [
+ { id: "next", title: "הדפים שעוד לא בנויים", lead: "את אלה אבנה אחרי שנסיים את מה שכבר בנוי. ככה אני מתכננת כל דף, מלמעלה למטה. אם משהו לא מתאים לך או שחסר משהו, כתבי לי.", cards: [
    { id: "p-catering", title: "דף הקייטרינג", role: "מסביר ומוכר, ומשם להזמנה", html: list([
      "פתיחה: כותרת במילים שלך, תמונה של שולחן מלא, וכפתור להזמנה", "מי זאת רונית: כמה שורות ותמונה שלך במטבח",
      "איך זה עובד, ב-3 צעדים: בוחרים מנות ← בוחרים תאריך ← רונית חוזרת לאשר", "טעימה מהתפריט, עם שורת הסבר לכל מנה, למי שלא מכיר",
      "המלצות", "שאלות נפוצות: כמה זמן מראש, איסוף ומשלוח, כשרות, מינימום, שינויים", "בסוף: להזמנה, ו\"רוצים גם משהו לנשנש?\" שמוביל לפלרום"]) },
-   { id: "p-pelarom", title: "דף הפלרום", role: "החטיפים ההודיים", html: list([
+   { id: "p-pelarom", title: "דף הפלרום", role: "החטיפים הקוצ'יניים לפי קילו", html: list([
      "פתיחה: החטיפים שלך, 150 ₪ לקילו, מינימום 2 קילו, וכפתור להזמנה", "8 החטיפים, לכל אחד תמונה ושורת הסבר", "למה זה מתאים: לאירוח, למתנה, לחגים", "בסוף: להזמנה"]) },
    { id: "p-mahal", title: "דף המאהל", role: "אירוח פרטי עד 20 איש", html: list([
      "פתיחה: הסרטון של הכניסה לאוהל, כותרת, וכפתור \"לבדוק תאריך\"", "מה זה המאהל", "התפריט לאירוח: 2 מנות עיקריות, 2 תוספות, 2 תבשילי ירקות וקינוח, לבחירה",
@@ -222,21 +232,22 @@ var PARTS = [
      "\"אל תפחדו לנסות\": למי שלא מכיר את האוכל", "\"אוכל זה לא רק מה שיש בצלחת. זה זיכרונות, זה משפחה, וזה הבית.\"", "בסוף: להזמנה, והמאהל"]) +
      '<p class="small muted">הטקסט מגיע מהמסמך "אודות" שכתבת, עם עריכה קלה.</p>' }
  ]},
- { id: "needs", title: "מה אני צריכה ממך", lead: "בלי הדברים האלה אני לא יכולה לסיים את האתר. אפשר לענות בקצרה, ואם אין לך עדיין תשובה, תכתבי \"לא יודעת\". תמונות וצילומי מסך שלחי לי בוואטסאפ.", cards: [
+ { id: "needs", title: "מה אני צריכה ממך", lead: "בלי הדברים האלה אני לא יכולה לסיים את האתר. אפשר לענות בקצרה, ואם עדיין אין לך תשובה, כתבי \"לא יודעת\". תמונות וצילומי מסך שלחי לי בוואטסאפ.", cards: [
    { group: "פרטים להזמנות" },
    { id: "n-units", title: "מה זה \"מנה\" אצלך?", html: '<p>במחירון כתוב עוף 150, בשר 480, דושה 75, אבל לא כתוב על מה המחיר. <b>על מה המחיר בכל מנה?</b> מגש, קילו או יחידה? וכמה אנשים מגש כזה מאכיל?</p>' },
-   { id: "n-frozen", title: "מחירים לקפואים", html: '<p>פסטל, קרטלה, כדורי חובה ופונגלום קפואים: כמה עולה כל אחד, ועל מה המחיר? שקית? כמה יחידות בשקית?</p>' },
+   { id: "n-frozen", title: "מחירים לקפואים", html: '<p>קודם כול: את רוצה למכור קפואים דרך האתר? אם כן: פסטל, קרטלה, כדורי חובה ופונגלום קפואים. כמה עולה כל אחד, ועל מה המחיר? שקית? כמה יחידות בשקית?</p>' },
    { id: "n-desc", title: "שורת הסבר למנות", html: '<p>למי שלא מכיר את האוכל: שורה אחת שמסבירה מה זה. חסרה לי שורה ל: עוף חריף, עוף עם תפו"א, עוף פוליצ\'י, בשר, דגים, אווצ\'רי, קארי, אפום, אפום סיר פלא, חובה, פד\'פוד\'ה, פונגלום, קארטלה, אד\'ה, נולה מלה, קויילפם, קשנום, צ\'יפפום, צ\'קונד\'ה, קראקלה.</p>' },
-   { id: "n-days", title: "כמה זמן מראש, ומתי סגור?", html: '<p>כמה ימים לפני צריך להזמין? חוץ משבת, יש ימים שאת לא עובדת, למשל ערבי חג? המינימום של 5 מנות בקייטרינג עדיין נכון?</p>' },
+   { id: "n-days", title: "כמה זמן מראש, ומתי סגור?", html: '<p>כמה ימים מראש צריך להזמין? וכמה רחוק קדימה מותר להזמין (כרגע כתבתי 3 חודשים)? חוץ משבת, יש ימים שאת לא עובדת, למשל ערבי חג? כמה הזמנות את יכולה לקבל ביום? והמינימום של 5 מנות בקייטרינג עדיין נכון?</p>' },
    { id: "n-pickup", title: "איסוף ומשלוח", html: '<p>מאיפה אוספים? מה לכתוב באתר: רק את היישוב, או כתובת מלאה? לאילו אזורים יש משלוח, וכמה הוא עולה?</p>' },
    { id: "n-kosher", title: "כשרות מהודרת (מחפוד)", html: '<p>כמה עולה התוספת? ולכל ההזמנה או לכל מנה?</p>' },
-   { id: "n-reply", title: "תוך כמה זמן את חוזרת?", html: '<p>מה לכתוב ללקוח אחרי שהוא שולח הזמנה או פנייה: "רונית תחזור אליכם תוך..."?</p>' },
+   { id: "n-cancel", title: "שינויים וביטולים", html: '<p>עד מתי אפשר לשנות או לבטל הזמנה? ומה קורה אם מבטלים ברגע האחרון?</p>' },
+   { id: "n-reply", title: "תוך כמה זמן את חוזרת?", html: '<p>מה לכתוב ללקוח אחרי שהוא שולח הזמנה או פנייה: "רונית תחזור אליכם תוך..."? ולאיזה מייל לשלוח לך את ההזמנות?</p>' },
    { group: "המאהל והסדנה" },
-   { id: "n-mahal", title: "המאהל", html: '<p>מה כלול באירוח? כמה שעות? מה המחיר "החל מ-"? לאילו אירועים הוא מתאים? והתפריט לאירוח שבמחירון שייך למאהל? כמה הוא עולה לאדם?</p>' },
+   { id: "n-mahal", title: "המאהל", html: '<p>מה כלול באירוח? כמה שעות? מה המחיר "החל מ-"? לאילו אירועים הוא מתאים? והתפריט לאירוח שבמחירון, הוא שייך למאהל? כמה הוא עולה לאדם?</p>' },
    { id: "n-workshop", title: "הסדנה", html: '<p>מה המחיר? כמה זמן היא נמשכת? איפה? כמה משתתפות? מה מבשלים? יש תאריכים קבועים, או רק קבוצות סגורות?</p>' },
    { group: "המלצות, תמונות ורשתות" },
    { id: "n-testimonials", title: "3–4 המלצות", html: '<p>מלקוחות אמיתיים, במילים שלהם. ליד כל אחת: שם, ועל מה (קייטרינג, מאהל, פלרום או סדנה). אפשר להעתיק לכאן, או לשלוח לי צילומי מסך מהוואטסאפ.</p>' },
-   { id: "n-photos", title: "תמונות", html: '<p>חסרות לי:</p><ul><li>תמונות של החטיפים מהפלרום. כמעט אין לי.</li><li>תמונות שלך במטבח, אמיתיות.</li><li>אם יש, תמונות ישנות של המשפחה, לסיפור שלך.</li></ul><p>שלחי לי בוואטסאפ, וכאן תכתבי מה שלחת.</p>' },
+   { id: "n-photos", title: "תמונות", html: '<p>חסרות לי:</p><ul><li>תמונות של החטיפים מהפלרום. כמעט אין לי.</li><li>תמונות שלך במטבח, אמיתיות.</li><li>אם יש, תמונות ישנות של המשפחה, לסיפור שלך.</li></ul><p>שתי התמונות שלך שבאתר עכשיו (במסך הפתיחה וליד "נעים להכיר") נוצרו במחשב. אם יש לך תמונות אמיתיות דומות, עדיף אותן.</p><p>שלחי לי בוואטסאפ, וכאן תכתבי מה שלחת.</p>' },
    { id: "n-social", title: "אינסטגרם ופייסבוק", html: '<p>יש לך עמודים? מה הקישורים או השמות שלהם?</p>' },
    { group: "ולסיום" },
    { id: "n-general", title: "משהו כללי", html: '<p>איך האתר מרגיש לך? משהו שחסר לך בו, או משהו שהיית רוצה אחרת?</p>' }
@@ -286,19 +297,19 @@ PARTS.forEach(function (part, pi) {
 
 function mark(card, v) { card.classList.toggle("has-text", !!v.trim()); }
 
-var saveTimer;
+// saved on every keystroke, so closing the window never loses the last words
+var saveOk = true;
 function save() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(function () {
-    try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
-    status();
-  }, 250);
+  if (data.sentAt) data.unsent = true;
+  try { localStorage.setItem(STORE, JSON.stringify(data)); saveOk = true; } catch (e) { saveOk = false; }
+  status();
 }
 function filledCount() { return Object.keys(data.answers).filter(function (k) { return (data.answers[k] || "").trim(); }).length; }
 function status() {
   var n = filledCount(), s = document.getElementById("status");
-  var txt = n === 0 ? "עוד לא כתבת כלום" : n === 1 ? "כתבת בכרטיס אחד · נשמר ✓" : "כתבת ב-" + n + " כרטיסים · נשמר ✓";
-  if (data.sentAt) txt += " · נשלח לאילה ב-" + data.sentAt;
+  var saved = saveOk ? " · נשמר ✓" : " · ⚠️ לא נשמר במחשב, אל תסגרי את החלון לפני ששולחים";
+  var txt = n === 0 ? "עוד לא כתבת כלום" : (n === 1 ? "כתבת בכרטיס אחד" : "כתבת ב-" + n + " כרטיסים") + saved;
+  if (data.sentAt) txt += data.unsent ? " · יש תוספות שעוד לא נשלחו" : " · נשלח לאילה ב-" + data.sentAt;
   s.textContent = txt;
 }
 status();
@@ -307,14 +318,16 @@ status();
 // The site gets most of the screen (desktop layout from ~1500px screens), the notes a strip on the right.
 function layout() {
   var W = screen.availWidth || 1280, H = screen.availHeight || 800, L = screen.availLeft || 0, T = screen.availTop || 0;
-  var siteW = Math.max(W - 480, Math.round(W * 0.6));
+  var siteW = Math.max(W - 440, Math.round(W * 0.6));
   return { site: "popup=yes,width=" + siteW + ",height=" + H + ",left=" + L + ",top=" + T,
            side: "popup=yes,width=" + (W - siteW) + ",height=" + H + ",left=" + (L + siteW) + ",top=" + T };
 }
 var isSide = /[?&]side=1/.test(location.search);
-if (isSide) document.getElementById("setup").hidden = true;
+if (isSide) { document.getElementById("setup-main").hidden = true; document.getElementById("setup-side").hidden = false; }
+function blocked(on) { document.getElementById("blocked").hidden = !on; }
 document.getElementById("open-side").addEventListener("click", function () {
   var w = window.open(location.href.split("?")[0].split("#")[0] + "?side=1", "ronchi-review", layout().side);
+  blocked(!w);
   if (w) { document.getElementById("setup").hidden = true; document.getElementById("moved").hidden = false; }
 });
 // the side window saves too: keep this tab in sync if it is used again
@@ -333,7 +346,8 @@ function openSite(path) {
   var url = SITE + "#" + (path || "/");
   // a named window: clicking again reuses it instead of opening another one
   siteWin = window.open("", "ronchi-site", layout().site);
-  if (!siteWin) { window.open(url, "_blank"); return null; } // popups blocked: at least show the site in a tab
+  if (!siteWin) { blocked(true); return null; }
+  blocked(false);
   var cur = "", fresh = false;
   try { cur = siteWin.location.href; } catch (e) {}
   if (!cur || cur === "about:blank" || cur.indexOf(SITE) !== 0) { siteWin.location.href = url; fresh = true; }
@@ -357,7 +371,11 @@ function showInSite(see) {
   var tries = 0;
   (function find() {
     var el = null;
-    try { el = w.document.querySelector(see.el); } catch (e) {}
+    try {
+      // wait for the right page first: home and order both have a <footer>
+      var r = (w.location.hash || "#/").slice(1) || "/";
+      if (r.split("?")[0] === see.route.split("?")[0]) el = w.document.querySelector(see.el);
+    } catch (e) {}
     if (el) {
       var y = el.getBoundingClientRect().top + w.scrollY - (see.el === "#top" ? 0 : 90);
       w.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
@@ -371,10 +389,14 @@ function showInSite(see) {
 function collect() {
   return PARTS.map(function (p) {
     return { title: p.title, items: p.cards.filter(function (c) { return c.id; }).map(function (c) {
-      return { title: c.title, text: (data.answers[c.id] || "").trim() };
+      var a = (data.answers[c.id] || "").trim();
+      // in "what I need from you" the answer alone is not enough: send the question with it
+      if (a && p.id === "needs") a = "השאלה: " + plain(c.html) + "\n\nהתשובה: " + a;
+      return { title: c.title, text: a };
     }) };
   });
 }
+function plain(html) { var d = document.createElement("div"); d.innerHTML = html.replace(/<li>/g, " · "); return d.textContent.replace(/\s+/g, " ").trim(); }
 function asText() {
   var out = ["תיקונים מרונית", ""];
   collect().forEach(function (p) {
@@ -385,9 +407,11 @@ function asText() {
   });
   return out.join("\n");
 }
-function say(kind, text) {
+var WA_AYALA = "https://wa.me/972505481481";
+function say(kind, text, link) {
   var m = document.getElementById("msg");
   m.className = "msg show " + kind; m.textContent = text;
+  if (link) { var a = document.createElement("a"); a.href = WA_AYALA; a.target = "_blank"; a.rel = "noopener"; a.textContent = " לפתוח את הוואטסאפ של אילה"; a.style.color = "inherit"; a.style.fontWeight = "500"; m.appendChild(a); }
 }
 document.getElementById("send").addEventListener("click", function () {
   if (!filledCount()) { say("bad", "עוד לא כתבת כלום. כותבים בתיבות שליד הכרטיסים, ואז שולחים."); return; }
@@ -398,13 +422,14 @@ document.getElementById("send").addEventListener("click", function () {
     .then(function (res) {
       if (!res.ok) throw new Error(res.error || "failed");
       var d = new Date();
+      data.unsent = false;
       data.sentAt = d.toLocaleDateString("he-IL") + " " + d.toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
       try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
       status();
-      say("good", "נשלח לאילה ✓ תודה! אם תיזכרי במשהו, אפשר להוסיף ולשלוח שוב. הכל נשאר כאן.");
+      say("good", "נשלח לאילה ✓ תודה! אם תיזכרי במשהו, אפשר להוסיף ולשלוח שוב. הכול נשאר כאן.");
     })
     .catch(function () {
-      say("bad", "השליחה לא הצליחה, אבל שום דבר לא נמחק. נסי שוב בעוד רגע. אם זה לא עובד, לחצי \"העתקה\" והדביקי לאילה בוואטסאפ.");
+      say("bad", "השליחה לא הצליחה, אבל שום דבר לא נמחק. נסי שוב בעוד רגע. אם זה לא עובד, לחצי \"העתקה\" ושלחי לאילה בוואטסאפ.");
     })
     .then(function () { btn.disabled = false; btn.textContent = "שליחה לאילה"; });
 });
@@ -412,7 +437,7 @@ document.getElementById("copy").addEventListener("click", function () {
   if (!filledCount()) { say("bad", "עוד אין מה להעתיק."); return; }
   var t = asText();
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
-    .then(function () { say("good", "הועתק ✓ עכשיו פותחים את הוואטסאפ של אילה, ולוחצים Ctrl+V."); })
+    .then(function () { say("good", "הועתק ✓ עכשיו פותחים את השיחה עם אילה, לוחצים בתיבת ההודעה על הכפתור הימני של העכבר, ובוחרים \"הדבק\".", true); })
     .catch(function () { say("bad", "ההעתקה לא הצליחה. נסי שוב, או שלחי לאילה צילום מסך."); });
 });
 </script>
